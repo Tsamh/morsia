@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "MorsIA",
+    "slug": "morsia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0A0C10",
+    "android": {
+      "package": "com.tsamh.morsia",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0C10",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "MorsIA",
+      "backgroundColor": "#0A0C10"
+    },
+    "plugins": [
+      "expo-audio",
+      "expo-asset",
+      "expo-font",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "MorsIA utilise le micro pour écouter le morse et votre voix.",
+          "speechRecognitionPermission": "MorsIA transcrit votre voix pour la traduire en morse."
+        }
+      ],
+      [
+        "@siteed/audio-studio",
+        {
+          "enablePhoneStateHandling": false,
+          "enableNotifications": false,
+          "enableBackgroundAudio": false,
+          "enableDeviceDetection": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "MorsIA utilise la caméra pour lire le morse sur une image.",
+          "photosPermission": "MorsIA lit le morse sur les images de votre galerie."
+        }
+      ],
+      "./plugins/with-release-signing"
+    ],
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0C10"
+    }
+  }
+}
