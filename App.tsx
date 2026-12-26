@@ -160,7 +160,7 @@ function Shell() {
               />
             )}
             {tab === 'translate' && <TranslateScreen player={player} />}
-            {tab === 'lab' && <LabScreen />}
+            {tab === 'lab' && <LabScreen player={player} />}
           </FadeIn>
         </Animated.View>
 

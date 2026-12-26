@@ -24,10 +24,11 @@ Application Expo / React Native pour apprendre, émettre et traduire le code mor
 - La lettre en cours de lecture est surlignée.
 - Copie du texte et du morse.
 
-**Labo IA** (emplacements, pas encore fonctionnels)
-- Scanner une image contenant du morse avec la caméra.
-- Écouter un son morse et écrire ce qui est entendu.
-- Parler et traduire directement en morse.
+**Labo IA** (tout tourne sur l'appareil, gratuit, sans serveur, sur Android, iOS et web)
+- **Scanner** : photo ou image de la galerie. Les taches d'encre sont détectées par seuillage adaptatif, puis classées par forme : rond pour un point, allongé pour un trait, barre haute pour une séparation de mots. Les écarts entre marques donnent les lettres et les mots.
+- **Écouter** : le micro capte un signal morse. L'algorithme de Goertzel repère la tonalité entre 400 et 1200 Hz, et la durée des sons et des silences donne les points, les traits et les espaces. Le décodeur s'adapte à la vitesse de l'émetteur.
+- **Parler** : la reconnaissance vocale du système (Google sur Android, Apple sur iOS, le navigateur sur le web) transcrit la voix, puis le texte est traduit en morse.
+- Le micro et la reconnaissance vocale demandent l'application installée (APK). Ils ne marchent pas dans Expo Go. Dans le navigateur, ils demandent `localhost` ou HTTPS.
 
 ## Commandes
 
@@ -51,6 +52,9 @@ node scripts/generate-tone.mjs   # régénère assets/tone.wav (son sur téléph
 | `src/KeyerScreen.tsx` | onglet Émetteur |
 | `src/TranslateScreen.tsx` | onglet Traduire |
 | `src/LabScreen.tsx` | onglet Labo IA |
+| `src/scan/` | lecture du morse sur une image (logique pure, testée) |
+| `src/listen/` | micro et décodage du morse sonore (logique pure, testée) |
+| `src/speech.ts` | reconnaissance vocale |
 | `src/AlphabetSheet.tsx` | tableau alphabétique |
 | `src/i18n.tsx` | textes français et anglais |
 | `src/theme.tsx`, `src/ui.tsx` | thèmes clair et sombre, composants communs |
