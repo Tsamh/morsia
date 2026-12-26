@@ -17,14 +17,13 @@ import type { useMorsePlayer } from './useMorsePlayer';
 type Props = {
   tone: Tone;
   player: ReturnType<typeof useMorsePlayer>;
-  onOpenTable: () => void;
   // Code en cours de lecture depuis le tableau, pour allumer le panneau.
   externalCode: string;
   muted: boolean;
   onToggleMute: () => void;
 };
 
-export default function KeyerScreen({ tone, player, onOpenTable, externalCode, muted, onToggleMute }: Props) {
+export default function KeyerScreen({ tone, player, externalCode, muted, onToggleMute }: Props) {
   const styles = useStyles();
   const { colors: c } = useTheme();
   const { t } = useLang();
@@ -157,7 +156,6 @@ export default function KeyerScreen({ tone, player, onOpenTable, externalCode, m
                 litCodes={litCodes}
                 transmitting={pressing}
                 onPressLetter={onPressLetter}
-                onPressIndicator={onOpenTable}
               />
             </View>
           )}

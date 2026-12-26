@@ -54,6 +54,18 @@ function isHorizontal(code: string): boolean {
   return Math.abs(parent.y - node.y) < 20;
 }
 
+// Rayons des ondes radio autour de l emetteur.
+const WAVES = [70, 104];
+
+// Deux arcs symetriques (gauche et droite) de 90 degres autour de (cx, cy).
+function arcs(cx: number, cy: number, r: number) {
+  const d = r * Math.SQRT1_2;
+  return (
+    `M ${cx - d} ${cy - d} A ${r} ${r} 0 0 0 ${cx - d} ${cy + d} ` +
+    `M ${cx + d} ${cy - d} A ${r} ${r} 0 0 1 ${cx + d} ${cy + d}`
+  );
+}
+
 const C = {
   frame: '#c7cacc',
   frameEdge: '#8d9194',
@@ -72,10 +84,9 @@ type Props = {
   litCodes: Set<string>; // codes des noeuds allumes
   transmitting: boolean; // bouton enfonce : l antenne s illumine
   onPressLetter?: (letter: string) => void;
-  onPressIndicator?: () => void; // voyant rouge : ouvre le tableau
 };
 
-function MorseBoard({ litCodes, transmitting, onPressLetter, onPressIndicator }: Props) {
+function MorseBoard({ litCodes, transmitting, onPressLetter }: Props) {
   const edges = NODES.map((n) => {
     const code = LETTER_TO_CODE[n.letter];
     const parent = code.length === 1 ? ROOT : BY_CODE.get(code.slice(0, -1))!;
@@ -87,19 +98,6 @@ function MorseBoard({ litCodes, transmitting, onPressLetter, onPressIndicator }:
       {/* Cadre metallique et plaque noire */}
       <Rect x={8} y={20} width={1707} height={2122} rx={90} fill={C.frame} stroke={C.frameEdge} strokeWidth={6} />
       <Rect x={45} y={70} width={1633} height={2045} rx={60} fill={C.board} />
-
-      {/* Voyant rouge dans le coin : c est un bouton qui ouvre le tableau alphabetique */}
-      <G onPress={onPressIndicator}>
-        <Circle cx={1640} cy={110} r={120} fill="#000000" opacity={0.001} />
-        <Circle cx={1640} cy={110} r={84} fill={C.frame} stroke={C.frameEdge} strokeWidth={4} />
-        <Circle cx={1640} cy={110} r={66} fill="#d9472a" />
-        <Circle cx={1640} cy={110} r={66} fill="none" stroke="#ff9a7a" strokeWidth={4} opacity={0.6} />
-        {/* Pictogramme tableau : grille 3 x 3 */}
-        <Rect x={1608} y={78} width={64} height={64} rx={8} fill="none" stroke="#ffffff" strokeWidth={7} />
-        <Line x1={1608} y1={99} x2={1672} y2={99} stroke="#ffffff" strokeWidth={6} />
-        <Line x1={1608} y1={121} x2={1672} y2={121} stroke="#ffffff" strokeWidth={6} />
-        <Line x1={1630} y1={78} x2={1630} y2={142} stroke="#ffffff" strokeWidth={6} />
-      </G>
 
       {/* Titre */}
       <OutlinedText x={430} y={215} size={150}>MORSE</OutlinedText>
@@ -113,12 +111,23 @@ function MorseBoard({ litCodes, transmitting, onPressLetter, onPressIndicator }:
         </G>
       ))}
 
-      {/* Antenne */}
+      {/* Emetteur : un point lumineux d ou partent des ondes radio, sur un mat */}
       <G>
-        {transmitting && <Circle cx={870} cy={330} r={70} fill={C.antennaGlow} opacity={0.35} />}
-        <Path d="M 782 218 L 958 218 L 870 340 Z" fill={C.board} stroke={C.outline} strokeWidth={9} strokeLinejoin="round" />
-        <Path d="M 832 245 L 908 245 M 852 245 L 852 290 M 888 245 L 888 290" stroke={C.outline} strokeWidth={9} />
-        <Rect x={858} y={300} width={24} height={190} rx={12} fill={transmitting ? C.antennaGlow : C.wire} />
+        <Rect x={858} y={320} width={24} height={170} rx={12} fill={transmitting ? C.antennaGlow : C.wire} />
+        {transmitting && <Circle cx={870} cy={290} r={135} fill={C.antennaGlow} opacity={0.12} />}
+        {WAVES.map((r, i) => (
+          <Path
+            key={r}
+            d={arcs(870, 290, r)}
+            fill="none"
+            stroke={transmitting ? C.antennaGlow : C.outline}
+            strokeWidth={12}
+            strokeLinecap="round"
+            opacity={transmitting ? 1 - i * 0.25 : 0.85 - i * 0.3}
+          />
+        ))}
+        <Circle cx={870} cy={290} r={44} fill={C.board} stroke={transmitting ? C.antennaGlow : C.outline} strokeWidth={10} />
+        <Circle cx={870} cy={290} r={22} fill={transmitting ? C.antennaGlow : C.dot} />
       </G>
 
       {/* Noeuds */}

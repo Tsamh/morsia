@@ -16,7 +16,7 @@ Application Expo / React Native pour apprendre, émettre et traduire le code mor
 - Bouton du bas : appui court pour un point, appui long (200 ms ou plus) pour un trait, avec le son. Dans le navigateur, la barre d'espace fait la même chose.
 - La lettre est validée après 650 ms de silence, et un espace est ajouté après 1,6 s.
 - Toucher une lettre du panneau la joue et l'ajoute au message.
-- Le **voyant rouge** du panneau (ou l'icône grille de l'en-tête) ouvre le tableau alphabétique : lettres, chiffres et ponctuation, chacun jouable.
+- L'icône grille de l'en-tête ouvre le tableau alphabétique : lettres, chiffres et ponctuation, chacun jouable.
 - Jouer, copier le texte, copier le morse, effacer.
 
 **Traduire**

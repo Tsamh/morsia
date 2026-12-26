@@ -16,7 +16,6 @@ const fr = {
   play: 'Jouer',
   stop: 'Stop',
   message: 'Message',
-  tableHint: 'Voyant rouge : tableau',
   darkMode: 'Thème sombre',
   lightMode: 'Thème clair',
 
@@ -86,7 +85,6 @@ const en: Strings = {
   play: 'Play',
   stop: 'Stop',
   message: 'Message',
-  tableHint: 'Red light: chart',
   darkMode: 'Dark theme',
   lightMode: 'Light theme',
 

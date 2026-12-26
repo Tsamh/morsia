@@ -153,7 +153,6 @@ function Shell() {
               <KeyerScreen
                 tone={tone}
                 player={player}
-                onOpenTable={() => setTableOpen(true)}
                 externalCode={tableCode}
                 muted={muted}
                 onToggleMute={toggleMute}
